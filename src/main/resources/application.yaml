@@ -1,0 +1,98 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:filewatcher;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: ''
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+  jpa:
+    database-platform: org.hibernate.dialect.H2Dialect
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+#  sql:
+#    init:
+#      mode: always
+#      schema-locations: none
+#      data-locations: classpath:data.sql
+  config:
+    activate:
+      on-profile: local
+  application:
+    name: reportsFileTransfer-local
+#    datasource:
+#      url: jdbc:postgresql://localhost:5432/reportsdb
+#      username: reports_user
+#      password: securepassword
+#      driverClassName: org.postgresql.Driver
+    server:
+      port: 8080
+
+    management:
+      endpoints:
+        web:
+          exposure:
+            include: health,info,metrics
+
+    dry-run: true
+
+    executor:
+      thread:
+        pool:
+          core-size: 5
+          max-size: 10
+          queue-capacity: 100
+          keep-alive: 60s
+app:
+  watcher:
+    root-dir: banks/reports
+---
+spring:
+  config:
+    activate:
+      on-profile: dev
+  application:
+    name: reportsFileTransfer-dev
+#    datasource:
+#      url: jdbc:postgresql://localhost:5432/reportsdb
+#      username: reports_user
+#      password: securepassword
+#      driverClassName: org.postgresql.Driver
+    datasource:
+      url: jdbc:h2:mem:filewatcher;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+      driver-class-name: org.h2.Driver
+      username: sa
+      password: ''
+
+      h2:
+        console:
+          enabled: true
+          path: /h2-console
+
+      jpa:
+        database-platform: org.hibernate.dialect.H2Dialect
+        hibernate:
+          ddl-auto: update
+        show-sql: true
+
+    server:
+      port: 8080
+
+    management:
+      endpoints:
+        web:
+          exposure:
+            include: health,info,metrics
+
+    dry-run: true
+
+    executor:
+      thread:
+        pool:
+          core-size: 5
+          max-size: 10
+          queue-capacity: 100
+          keep-alive: 60s
