@@ -22,34 +22,19 @@ public class Dispatcher {
 
     @PostConstruct
     public void start() {
-        for (RoutePriority priority : RoutePriority.values()) {
-            startDispatcher(priority);
-        }
-    }
-
-    private void startDispatcher(RoutePriority priority) {
-        Thread t = new Thread(
-                () -> dispatchLoop(priority),
-                "dispatcher-" + priority
-        );
+        Thread t = new Thread(this::dispatchLoop, "dispatcher-main");
         t.start();
     }
 
-    private void dispatchLoop(RoutePriority priority) {
-        log.info("Dispatcher started for {}", priority);
-
+    private void dispatchLoop() {
+        log.info("Dispatcher started (single thread, strict priority)");
         while (true) {
             try {
-                RouteFileEvent event = priorityQueues.take(priority);
-
-                log.info("Dispatching {} for priority {}",
-                        event.getFile(),
-                        priority);
-
+                RouteFileEvent event = priorityQueues.takeNext();
+                log.info("Dispatching {} (routeId={})", event.getFile(), event.getRouteConfigId());
                 processor.process(event);
-
             } catch (Exception e) {
-                log.error("Dispatch error for " + priority, e);
+                log.error("Dispatch error", e);
             }
         }
     }

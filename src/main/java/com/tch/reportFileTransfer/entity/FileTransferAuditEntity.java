@@ -26,6 +26,8 @@ public class FileTransferAuditEntity {
     private Instant processedAt;
     private String errorMessage;
 
+    private String destinationPath;
+
     public UUID getId() {
         return id;
     }
@@ -111,6 +113,11 @@ public class FileTransferAuditEntity {
 
     public String getErrorMessage() {
         return errorMessage;
+    }
+
+    public String getDestinationPath() { return destinationPath; }
+    public void setDestinationPath(String destinationPath) {
+        this.destinationPath = destinationPath;
     }
 
     public enum Status {

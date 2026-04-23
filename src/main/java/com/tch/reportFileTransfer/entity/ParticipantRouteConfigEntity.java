@@ -42,7 +42,7 @@ public class ParticipantRouteConfigEntity {
 
     @Column(name = "destination_directory", nullable = false)
     private String destinationDirectory;
-    @Column(name = "dest_file_pattern", nullable = false)
+    @Column(name = "dest_file_pattern", nullable = true)
     private String destFilePattern;
 
     @Column(name = "strip_version")
@@ -154,4 +154,23 @@ public class ParticipantRouteConfigEntity {
     public void setActive(boolean active) {
         this.active = active;
     }
+
+    /*@Override
+    public String toString() {
+        return "ParticipantRouteConfigEntity{" +
+                "id=" + id +
+                ", participant=" + participant +
+                ", configName='" + configName + '\'' +
+                ", routeGroup='" + routeGroup + '\'' +
+                ", priority='" + priority + '\'' +
+                ", executionType='" + executionType + '\'' +
+                ", executionTime=" + executionTime +
+                ", sourceDirectory='" + sourceDirectory + '\'' +
+                ", sourcefilePattern='" + sourcefilePattern + '\'' +
+                ", destinationDirectory='" + destinationDirectory + '\'' +
+                ", destFilePattern='" + destFilePattern + '\'' +
+                ", stripVersion=" + stripVersion +
+                ", active=" + active +
+                '}';
+    }*/
 }

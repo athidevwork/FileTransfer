@@ -1,0 +1,34 @@
+spring:
+  datasource:
+    url: jdbc:h2:file:./target/testdb;DB_CLOSE_DELAY=-1;AUTO_SERVER=TRUE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: ''
+  h2:
+    console:
+      enabled: false
+  jpa:
+    database-platform: org.hibernate.dialect.H2Dialect
+    hibernate:
+      #ddl-auto: create-drop
+      ddl-auto: update
+    show-sql: false
+  sql:
+    init:
+      mode: always
+  config:
+    activate:
+      on-profile: test
+  application:
+    name: reportsFileTransfer-test
+app:
+  watcher:
+    root-dir: target/test-banks/reports
+  dry-run: false
+  executor:
+    thread:
+      pool:
+        core-size: 20
+        max-size: 50
+        queue-capacity: 10000
+        keep-alive: 60s

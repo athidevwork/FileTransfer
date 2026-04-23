@@ -1,6 +1,9 @@
 package com.tch.reportFileTransfer.process;
 
 import com.tch.reportFileTransfer.entity.ParticipantRouteConfigEntity;
+import lombok.Getter;
+import lombok.RequiredArgsConstructor;
+import lombok.Setter;
 
 import java.nio.file.Path;
 import java.time.Clock;
@@ -8,10 +11,11 @@ import java.time.Instant;
 import java.time.LocalTime;
 import java.util.UUID;
 
+@RequiredArgsConstructor
+@Getter
+@Setter
 public class RouteFileEvent implements Comparable<RouteFileEvent> {
-
     private final Path file;
-
     private UUID routeConfigId = null;
     private ParticipantRouteConfigEntity route = null;
     private final Instant detectedAt = Instant.now();
@@ -43,15 +47,24 @@ public class RouteFileEvent implements Comparable<RouteFileEvent> {
         this.attempt++;
     }
 
+    private final String participantName;
+    private final String participantCode;
+    private final UUID   participantId;
+
     public RouteFileEvent(Path file, ParticipantRouteConfigEntity route) {
+        this.file            = file;
+        this.route           = route;
+        this.routeConfigId   = route.getId();
+        // Capture while session is still open
+        this.participantName = route.getParticipant().getParticipantName();
+        this.participantCode = route.getParticipant().getParticipantCode();
+        this.participantId   = route.getParticipant().getId();
+    }
+
+    /*public RouteFileEvent(Path file, ParticipantRouteConfigEntity route) {
         this.file = file;
         this.route = route;
         this.routeConfigId = route.getId();
-    }
-
-    /*public RouteFileEvent(Path file, UUID routeConfigId) {
-        this.file = file;
-        this.routeConfigId = routeConfigId;
     }*/
 
     public Path getFile() {
@@ -89,5 +102,17 @@ public class RouteFileEvent implements Comparable<RouteFileEvent> {
 
         LocalTime now = LocalTime.now(clock);
         return !now.isBefore(route.getExecutionTime());
+    }
+
+    @Override
+    public String toString() {
+        return "RouteFileEvent{" +
+                "file=" + file +
+                ", routeConfigId=" + routeConfigId +
+                ", route=" + route +
+                ", detectedAt=" + detectedAt +
+                ", scheduledAt=" + scheduledAt +
+                ", attempt=" + attempt +
+                '}';
     }
 }
